@@ -41,3 +41,7 @@ tool output:            1	OUTSIDE_WORKSPACE_MARKER
 - Negative control passed: an ordinary `.agent-workspace` directory rejected the same outside path.
 - Vulnerable case passed: with `.agent-workspace` as a symlink to `/`, the shipped `fileReadTool` returned the out-of-workspace marker file.
 - Exit code 0. The PoC is non-destructive: it creates and removes only its own temp files.
+
+## Lower-bound run
+
+The same PoC was also executed against published `@open-multi-agent/core@1.21.3`. It returned the outside marker and rejected the normal-workspace control. See `package-native-repro-1.21.3.log` for the version, Node/npm/OS details, npm registry integrity, `npm ls`, stdout and exit code. The exact `1.21.3` tarball is not included in this bundle; its registry integrity is recorded in that log.

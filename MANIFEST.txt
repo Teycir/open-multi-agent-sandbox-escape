@@ -5,7 +5,7 @@ Candidate: built-in filesystem sandbox accepts attacker-controlled symlink as ro
 Product: @open-multi-agent/core
 Repository: open-multi-agent/open-multi-agent
 Source verified: tags v1.21.3, v1.22.0, v1.23.0, v1.24.0, v1.25.0
-Status: package-native confirmed against @open-multi-agent/core@1.25.0 tarball
+Status: package-native reproduced against published @open-multi-agent/core@1.21.3 and @open-multi-agent/core@1.25.0
 CVE ID: none assigned
 
 Files:

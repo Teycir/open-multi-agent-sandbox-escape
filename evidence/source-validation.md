@@ -13,6 +13,6 @@
 
 `path-resolution-repro.log` records a Node.js 22.16.0 reproduction of the exact root-realpath / candidate-realpath / containment sequence. It recovered a test marker outside the intended workspace. This confirms the path-resolution logic, but does not replace the package-native test.
 
-## Runtime validation limitation
+## Historical runtime limitation — superseded
 
-The npm registry request for the published package could not be completed in the audit environment. Therefore no package-native runtime output, npm tarball integrity, or binary hash is recorded here. `cve-submission/pocs/repro.mjs` is designed to perform that validation locally against the actual published package. Do not submit this pack as end-to-end confirmed until that run is captured.
+At the time this source-validation note was first written, package-native execution had not been completed. That limitation is superseded by the later published-package runs documented in `package-native-validation.md` (`1.25.0`) and `package-native-repro-1.21.3.log` (`1.21.3`). Keep this file as a record of the earlier source-only phase; use the package-native evidence for current validation status.
