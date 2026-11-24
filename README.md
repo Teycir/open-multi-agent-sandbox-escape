@@ -21,7 +21,7 @@ The package-native PoC passed against `1.25.0` and `1.21.3`: in both runs the vu
 See:
 - `evidence/package-native-bundled-run.log` — both versions, installed and executed from the bundled tarballs.
 - `evidence/package-native-validation.md` — `1.25.0` package-native run, tarball hash and output.
-- `evidence/package-native-repro-1.21.3.log` — `1.21.3` package-native run, npm integrity and output.
+- `evidence/package-native-repro-1.21.3.log` — historical single-control `1.21.3` run (superseded by the bundled-run log).
 - `cve-submission/range-verification.md` — exact source tags and tested-version limits.
 
 The intervening tags `v1.22.0`, `v1.23.0`, and `v1.24.0` have identical `path-safety.ts` source blobs but were not separately installed and executed. Do not describe those versions as runtime-tested.
@@ -41,7 +41,9 @@ node repro.mjs
 Expected output includes:
 
 ```text
-CONTROL: normal workspace rejected the outside path
+CONTROL-A: ordinary workspace rejected an absolute outside path
+CONTROL-B1: same relative suffix inside an ordinary workspace returned INSIDE_WORKSPACE_MARKER
+CONTROL-B2: same relative suffix in an ordinary workspace did NOT return the outside marker
 VULNERABLE: file_read returned OUTSIDE_WORKSPACE_MARKER
 ```
 
@@ -69,7 +71,7 @@ No numeric CVSS score or vector is asserted in this pack. Severity is stated qua
 - `cve-submission/pocs/repro.mjs` — package-native reproduction.
 - `evidence/source-snippets.md` — relevant source excerpts and blob hashes.
 - `evidence/source-validation.md` — historical source-only validation record, superseded for runtime status by package-native evidence.
-- `evidence/package-native-validation.md` and `evidence/package-native-repro-1.21.3.log` — package-native evidence for both tested versions.
+- `evidence/package-native-bundled-run.log` — canonical package-native evidence for both tested versions (install provenance, three controls, stdout). `package-native-validation.md` and the per-version `package-native-repro*.log` files are the earlier, narrower runs.
 - `package-tarball/` — exact published `1.25.0` and `1.21.3` tarballs plus npm pack metadata for each.
 - `SHA256SUMS.txt` — integrity hashes for the proof-pack files.
 

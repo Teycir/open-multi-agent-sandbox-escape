@@ -1,3 +1,7 @@
+SUPERSEDED (2026-11-24): this log records the earlier single-control run against 1.21.3.
+The canonical, full-provenance run with three controls (A, B1, B2) is
+evidence/package-native-bundled-run.log. Kept for history.
+
 CONTROL: normal workspace rejected the outside path
 VULNERABLE: file_read returned OUTSIDE_WORKSPACE_MARKER
 workspace lexical path: /tmp/oma-root-symlink-poc-erQSB6/project/.agent-workspace

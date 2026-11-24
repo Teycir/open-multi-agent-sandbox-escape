@@ -6,7 +6,7 @@ Product: @open-multi-agent/core
 Repository: open-multi-agent/open-multi-agent
 Source verified: tags v1.21.3, v1.22.0, v1.23.0, v1.24.0, v1.25.0 (identical source blob)
 Runtime verified: published tarballs 1.21.3 and 1.25.0, both bundled and executed from the bundled files
-Status: package-native reproduced on both tested versions; three controls (A, B1, B2) pass on both
+Status: package-native reproduced on both tested versions; controls A, B1 and B2 pass on both
 CVE ID: none assigned
 
 Files (36 entries; SHA256SUMS.txt covers every file except itself, MANIFEST.txt covers every file except itself):
