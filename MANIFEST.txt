@@ -6,10 +6,10 @@ Product: @open-multi-agent/core
 Repository: open-multi-agent/open-multi-agent
 Source verified: tags v1.21.3, v1.22.0, v1.23.0, v1.24.0, v1.25.0 (identical source blob)
 Runtime verified: published tarballs 1.21.3 and 1.25.0, both bundled and executed from the bundled files
-Status: package-native reproduced (vulnerable case + negative control) on both tested versions
+Status: package-native reproduced on both tested versions; three controls (A, B1, B2) pass on both
 CVE ID: none assigned
 
-Files (34 entries; SHA256SUMS.txt covers every file except itself, MANIFEST.txt covers every file except itself):
+Files (36 entries; SHA256SUMS.txt covers every file except itself, MANIFEST.txt covers every file except itself):
   .gitignore
   PACKAGE-TARBALL-INSTRUCTIONS.md
   README.md
@@ -30,6 +30,7 @@ Files (34 entries; SHA256SUMS.txt covers every file except itself, MANIFEST.txt 
   evidence/package-native-testdir-package.json
   evidence/package-native-validation.md
   evidence/package-tarball-SHA256SUMS.txt
+  evidence/package-tarball-npm-pack-metadata-1.21.3.json
   evidence/package-tarball-npm-pack-metadata.json
   evidence/path-resolution-repro.log
   evidence/sandbox-execution-validation.md
@@ -40,6 +41,7 @@ Files (34 entries; SHA256SUMS.txt covers every file except itself, MANIFEST.txt 
   evidence/source-snippets.md
   evidence/source-validation.md
   package-tarball/SHA256SUMS.txt
+  package-tarball/npm-pack-metadata-1.21.3.json
   package-tarball/npm-pack-metadata.json
   package-tarball/open-multi-agent-core-1.21.3.tgz
   package-tarball/open-multi-agent-core-1.25.0.tgz

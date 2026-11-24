@@ -1,56 +1,47 @@
-# Obtain the exact published npm tarball for package-native validation
+# Reproducing the package-native result
 
-The source-level reproductions in this pack have passed in an isolated sandbox. The remaining check is to execute `cve-submission/pocs/repro.mjs` against the **actual published npm package**, rather than copied/source-equivalent code.
+Both published tarballs are bundled in `package-tarball/`, so nothing has to be fetched:
 
-## What to do
+| File | SHA-256 |
+|---|---|
+| `open-multi-agent-core-1.25.0.tgz` | `c0a722045bb4e52d5830706d174d128526da32bd0d56914a32d02a3ad982a515` |
+| `open-multi-agent-core-1.21.3.tgz` | `f19e41362014a3d8dad140dee8007f5cb9e2c9b2f5ac9fac8778033478fd153a` |
 
-1. Download and extract this submission ZIP.
-2. Open a terminal in the extracted `open-multi-agent-cve` directory.
-3. Make sure Node.js and npm are installed, and that the machine can reach the npm registry.
-4. Run the helper script:
+Registry integrity values, npm pack metadata and the compiled-code hashes are in `evidence/` and `package-tarball/`. See `SHA256SUMS.txt` for every file.
 
-   ```bash
-   bash scripts/fetch-package-tarball.sh
-   ```
+## Procedure (per version)
 
-5. The script will create `package-tarball/` containing:
-   - `open-multi-agent-core-1.25.0.tgz` — the exact npm package archive.
-   - `npm-pack-metadata.json` — npm's package metadata output.
-   - `SHA256SUMS.txt` — SHA-256 checksum of the tarball.
-6. Upload **`package-tarball/open-multi-agent-core-1.25.0.tgz`** to this ChatGPT conversation. You may also upload the metadata and checksum files, but the `.tgz` is the essential item.
-
-## Equivalent manual commands
-
-If you prefer not to run the helper script:
+Prerequisites: Node.js, npm, network access for the package's own dependencies. The package itself comes from the bundled file, not the registry.
 
 ```bash
-mkdir -p package-tarball
-npm pack @open-multi-agent/core@1.25.0 \
-  --json \
-  --pack-destination ./package-tarball \
-  > ./package-tarball/npm-pack-metadata.json
-sha256sum ./package-tarball/open-multi-agent-core-1.25.0.tgz \
-  > ./package-tarball/SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt                 # optional, verifies the bundle
+mkdir -p /tmp/oma-verify && cd /tmp/oma-verify
+npm init -y
+npm install /absolute/path/to/package-tarball/open-multi-agent-core-1.25.0.tgz --no-audit --no-fund
+cp /absolute/path/to/cve-submission/pocs/repro.mjs .
+node repro.mjs
 ```
 
-On macOS, use `shasum -a 256` instead of `sha256sum` if the latter is unavailable.
+Repeat with `open-multi-agent-core-1.21.3.tgz`.
 
-## Safety and scope
+## Expected output
 
-- The requested package is pinned to `@open-multi-agent/core@1.25.0`; do not use `latest` or another version.
-- `npm pack` downloads the package archive; it does not install or execute the package.
-- Do not unpack or run the PoC on a machine containing sensitive data. Upload the tarball here so the package-native test can be run in an isolated sandbox.
-- The PoC itself creates a temporary directory, creates a harmless marker file, and tests whether `file_read` can read that marker from outside a normal workspace. It does not target credentials or modify unrelated host files.
-- The tarball's SHA-256 will be recorded before testing so the tested artifact is identifiable and reproducible.
+```
+CONTROL-A: ordinary workspace rejected an absolute outside path
+CONTROL-B1: same relative suffix inside an ordinary workspace returned INSIDE_WORKSPACE_MARKER
+CONTROL-B2: same relative suffix in an ordinary workspace did NOT return the outside marker
+VULNERABLE: file_read returned OUTSIDE_WORKSPACE_MARKER
+workspace lexical path: …/project/.agent-workspace
+workspace real path:   /
+requested path:        …/project/.agent-workspace/tmp/…/outside/marker.txt
+marker path:            …/outside/marker.txt
+tool output:            OUTSIDE_WORKSPACE_MARKER
+```
 
-## What happens after upload
+Exit code 0. Controls B1 and B2 use an ordinary `.agent-workspace` directory with the same relative suffix as the vulnerable case, so the only difference between the two cases is the root symlink.
 
-The package-native validation procedure will:
+## Scope
 
-1. Verify the archive's package name and version are `@open-multi-agent/core` and `1.25.0`.
-2. Record its SHA-256.
-3. Inspect the package's exports and bundled implementation to confirm the PoC is calling the shipped `fileReadTool`.
-4. Install/use the exact archive in an isolated sandbox and execute `cve-submission/pocs/repro.mjs`.
-5. Record the vulnerable-case output and ordinary-workspace negative control.
-
-A successful source-equivalent test is not treated as a successful package-native test. No CVE is claimed as assigned; triage and any duplicate determination remain with the maintainer/CNA.
+- The PoC is non-destructive: it creates a temporary directory and a marker file, reads that marker, and removes the directory. It does not touch credentials or unrelated host files.
+- `npm pack` metadata for both versions was captured with `npm view <pkg>@<version> --json`; the recorded tarball SRI matches a re-hash of the bundled file.
+- No CVE is claimed as assigned. Triage and duplicate determination remain with the maintainer/CNA.

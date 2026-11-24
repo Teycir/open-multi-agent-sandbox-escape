@@ -1,29 +1,226 @@
-# Package-native runs from the BUNDLED tarballs (no registry access needed)
-timestamp_utc: 2026-11-24T01:13:16Z
-node: v24.18.0  npm: 11.16.0  os: Linux 6.14.0-37-generic x86_64
-tarball_sha256_1.25.0: c0a722045bb4e52d5830706d174d128526da32bd0d56914a32d02a3ad982a515
-tarball_sha256_1.21.3: f19e41362014a3d8dad140dee8007f5cb9e2c9b2f5ac9fac8778033478fd153a
+# package-native run: bundled tarball copied into the install dir, full install provenance, three controls
+# generated_utc=2026-11-24T01:40:12Z  node=v24.18.0  npm=11.16.0  kernel=Linux 6.14.0-37-generic
 
-=== 1.25.0 (installed from bundled tarball) ===
-└── @open-multi-agent/core@1.25.0
+===== 1.21.3 =====
+$ sha256sum open-multi-agent-core-1.21.3.tgz
+f19e41362014a3d8dad140dee8007f5cb9e2c9b2f5ac9fac8778033478fd153a  open-multi-agent-core-1.21.3.tgz
+$ npm init -y
+$ npm install ./open-multi-agent-core-1.21.3.tgz --no-audit --no-fund
 
-CONTROL: normal workspace rejected the outside path
+added 4 packages in 850ms
+$ npm ls --all --json
+{
+  "version": "1.0.0",
+  "name": "1.21.3",
+  "dependencies": {
+    "@open-multi-agent/core": {
+      "version": "1.21.3",
+      "resolved": "file:/tmp/oma-verify2/1.21.3/open-multi-agent-core-1.21.3.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@agentclientprotocol/sdk": {},
+        "@anthropic-ai/sdk": {
+          "version": "0.52.0",
+          "resolved": "https://registry.npmjs.org/@anthropic-ai/sdk/-/sdk-0.52.0.tgz",
+          "overridden": false
+        },
+        "@aws-sdk/client-bedrock-runtime": {},
+        "@google/genai": {},
+        "@modelcontextprotocol/sdk": {},
+        "ai": {},
+        "openai": {
+          "version": "6.49.0",
+          "resolved": "https://registry.npmjs.org/openai/-/openai-6.49.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@aws-sdk/credential-provider-node": {},
+            "@smithy/hash-node": {},
+            "@smithy/signature-v4": {},
+            "ws": {},
+            "zod": {
+              "version": "3.25.76"
+            }
+          }
+        },
+        "zod": {
+          "version": "3.25.76",
+          "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
+          "overridden": false
+        }
+      }
+    }
+  }
+}
+$ node -p "require('./node_modules/@open-multi-agent/core/package.json').version"
+1.21.3
+$ node -e "lock entry for @open-multi-agent/core"
+{
+  "node_modules/@open-multi-agent/core": {
+    "version": "1.21.3",
+    "resolved": "file:open-multi-agent-core-1.21.3.tgz",
+    "integrity": "sha512-7MPzJkZ33SF0b1aAdJDJ1ZY6tD2ivvk8BTpsAUr79fD69qe76XtFPDERdB9dKg4ikKyNw9IvlqxLCQ453SI2+Q==",
+    "license": "MIT",
+    "dependencies": {
+      "@anthropic-ai/sdk": "^0.52.0",
+      "openai": "^6.49.0",
+      "zod": "^3.23.0"
+    },
+    "bin": {
+      "oma": "dist/cli/oma.js"
+    },
+    "engines": {
+      "node": ">=20.0.0"
+    },
+    "peerDependencies": {
+      "@agentclientprotocol/sdk": "^1.2.0",
+      "@aws-sdk/client-bedrock-runtime": "^3.700.0",
+      "@google/genai": "^1.48.0",
+      "@modelcontextprotocol/sdk": "^1.18.0",
+      "ai": "^5.0.0 || ^6.0.0 || ^7.0.0"
+    },
+    "peerDependenciesMeta": {
+      "@agentclientprotocol/sdk": {
+        "optional": true
+      },
+      "@aws-sdk/client-bedrock-runtime": {
+        "optional": true
+      },
+      "@google/genai": {
+        "optional": true
+      },
+      "@modelcontextprotocol/sdk": {
+        "optional": true
+      },
+      "ai": {
+        "optional": true
+      }
+    }
+  }
+}
+$ sha256sum node_modules/@open-multi-agent/core/dist/tool/built-in/path-safety.js
+e83f0c7b55c6ecbe0a78bd00a97a32348d187ebf34c7377607f8b6132a28ff03  node_modules/@open-multi-agent/core/dist/tool/built-in/path-safety.js
+$ node -e "import('@open-multi-agent/core').then(m=>console.log('fileReadTool export:', typeof m.fileReadTool))"
+fileReadTool export: object
+$ node repro.mjs
+CONTROL-A: ordinary workspace rejected an absolute outside path
+CONTROL-B1: same relative suffix inside an ordinary workspace returned INSIDE_WORKSPACE_MARKER
+CONTROL-B2: same relative suffix in an ordinary workspace did NOT return the outside marker
 VULNERABLE: file_read returned OUTSIDE_WORKSPACE_MARKER
-workspace lexical path: /tmp/oma-root-symlink-poc-aUTOXK/project/.agent-workspace
+workspace lexical path: /tmp/oma-root-symlink-poc-UMcnNS/project/.agent-workspace
 workspace real path:   /
-requested path:        /tmp/oma-root-symlink-poc-aUTOXK/project/.agent-workspace/tmp/oma-root-symlink-poc-aUTOXK/outside/marker.txt
-marker path:            /tmp/oma-root-symlink-poc-aUTOXK/outside/marker.txt
+requested path:        /tmp/oma-root-symlink-poc-UMcnNS/project/.agent-workspace/tmp/oma-root-symlink-poc-UMcnNS/outside/marker.txt
+marker path:            /tmp/oma-root-symlink-poc-UMcnNS/outside/marker.txt
 tool output:            1	OUTSIDE_WORKSPACE_MARKER
-exit: 0
+(exit 0)
 
-=== 1.21.3 (installed from bundled tarball) ===
-└── @open-multi-agent/core@1.21.3
+===== 1.25.0 =====
+$ sha256sum open-multi-agent-core-1.25.0.tgz
+c0a722045bb4e52d5830706d174d128526da32bd0d56914a32d02a3ad982a515  open-multi-agent-core-1.25.0.tgz
+$ npm init -y
+$ npm install ./open-multi-agent-core-1.25.0.tgz --no-audit --no-fund
 
-CONTROL: normal workspace rejected the outside path
+added 4 packages in 895ms
+$ npm ls --all --json
+{
+  "version": "1.0.0",
+  "name": "1.25.0",
+  "dependencies": {
+    "@open-multi-agent/core": {
+      "version": "1.25.0",
+      "resolved": "file:/tmp/oma-verify2/1.25.0/open-multi-agent-core-1.25.0.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@agentclientprotocol/sdk": {},
+        "@anthropic-ai/sdk": {
+          "version": "0.52.0",
+          "resolved": "https://registry.npmjs.org/@anthropic-ai/sdk/-/sdk-0.52.0.tgz",
+          "overridden": false
+        },
+        "@aws-sdk/client-bedrock-runtime": {},
+        "@google/genai": {},
+        "@modelcontextprotocol/sdk": {},
+        "ai": {},
+        "openai": {
+          "version": "6.49.0",
+          "resolved": "https://registry.npmjs.org/openai/-/openai-6.49.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@aws-sdk/credential-provider-node": {},
+            "@smithy/hash-node": {},
+            "@smithy/signature-v4": {},
+            "ws": {},
+            "zod": {
+              "version": "4.6.7"
+            }
+          }
+        },
+        "zod": {
+          "version": "4.6.7",
+          "resolved": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz",
+          "overridden": false
+        }
+      }
+    }
+  }
+}
+$ node -p "require('./node_modules/@open-multi-agent/core/package.json').version"
+1.25.0
+$ node -e "lock entry for @open-multi-agent/core"
+{
+  "node_modules/@open-multi-agent/core": {
+    "version": "1.25.0",
+    "resolved": "file:open-multi-agent-core-1.25.0.tgz",
+    "integrity": "sha512-5l2AOQnvt7Ebgmxkr355YZU40LkQO6o/RKAr9w0jNWoozyiyBiz1N97GYeXDIZ6xCzLUtFPH9M/4b/Fy1anW+g==",
+    "license": "MIT",
+    "dependencies": {
+      "@anthropic-ai/sdk": "^0.52.0",
+      "openai": "^6.49.0"
+    },
+    "bin": {
+      "oma": "dist/cli/oma.js"
+    },
+    "engines": {
+      "node": ">=20.0.0"
+    },
+    "peerDependencies": {
+      "@agentclientprotocol/sdk": "^1.2.0",
+      "@aws-sdk/client-bedrock-runtime": "^3.700.0",
+      "@google/genai": "^1.48.0",
+      "@modelcontextprotocol/sdk": "^1.18.0",
+      "ai": "^5.0.0 || ^6.0.0 || ^7.0.0",
+      "zod": "^3.25.0 || ^4.6.6"
+    },
+    "peerDependenciesMeta": {
+      "@agentclientprotocol/sdk": {
+        "optional": true
+      },
+      "@aws-sdk/client-bedrock-runtime": {
+        "optional": true
+      },
+      "@google/genai": {
+        "optional": true
+      },
+      "@modelcontextprotocol/sdk": {
+        "optional": true
+      },
+      "ai": {
+        "optional": true
+      }
+    }
+  }
+}
+$ sha256sum node_modules/@open-multi-agent/core/dist/tool/built-in/path-safety.js
+e83f0c7b55c6ecbe0a78bd00a97a32348d187ebf34c7377607f8b6132a28ff03  node_modules/@open-multi-agent/core/dist/tool/built-in/path-safety.js
+$ node -e "import('@open-multi-agent/core').then(m=>console.log('fileReadTool export:', typeof m.fileReadTool))"
+fileReadTool export: object
+$ node repro.mjs
+CONTROL-A: ordinary workspace rejected an absolute outside path
+CONTROL-B1: same relative suffix inside an ordinary workspace returned INSIDE_WORKSPACE_MARKER
+CONTROL-B2: same relative suffix in an ordinary workspace did NOT return the outside marker
 VULNERABLE: file_read returned OUTSIDE_WORKSPACE_MARKER
-workspace lexical path: /tmp/oma-root-symlink-poc-ykV70Q/project/.agent-workspace
+workspace lexical path: /tmp/oma-root-symlink-poc-YK9qxc/project/.agent-workspace
 workspace real path:   /
-requested path:        /tmp/oma-root-symlink-poc-ykV70Q/project/.agent-workspace/tmp/oma-root-symlink-poc-ykV70Q/outside/marker.txt
-marker path:            /tmp/oma-root-symlink-poc-ykV70Q/outside/marker.txt
+requested path:        /tmp/oma-root-symlink-poc-YK9qxc/project/.agent-workspace/tmp/oma-root-symlink-poc-YK9qxc/outside/marker.txt
+marker path:            /tmp/oma-root-symlink-poc-YK9qxc/outside/marker.txt
 tool output:            1	OUTSIDE_WORKSPACE_MARKER
-exit: 0
+(exit 0)

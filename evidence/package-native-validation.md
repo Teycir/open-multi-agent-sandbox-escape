@@ -2,6 +2,8 @@
 
 **Status: PASSED** — the PoC was executed against the published npm tarball, not source-equivalent code.
 
+**Correction note (2026-11-24, supersedes the single-control run below):** the PoC now carries two additional controls that mirror the vulnerable input (real `.agent-workspace` directory, same relative suffix). The authoritative combined log for both versions is `evidence/package-native-bundled-run.log`; the older block is kept for history.
+
 | Item | Value |
 |---|---|
 | Verified at (UTC) | 2026-11-24T00:55:32Z |
@@ -27,7 +29,7 @@ node repro.mjs
 ## Verbatim output
 
 ```
-CONTROL: normal workspace rejected the outside path
+CONTROL: normal workspace rejected the outside path  # superseded by CONTROL-A/B1/B2
 VULNERABLE: file_read returned OUTSIDE_WORKSPACE_MARKER
 workspace lexical path: /tmp/oma-root-symlink-poc-erQSB6/project/.agent-workspace
 workspace real path:   /

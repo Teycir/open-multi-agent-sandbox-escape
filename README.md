@@ -16,7 +16,7 @@ The existing `CVE-2026-108600` is publicly described (per the advisory text revi
 
 Both published tarballs are included: `package-tarball/open-multi-agent-core-1.25.0.tgz` and `package-tarball/open-multi-agent-core-1.21.3.tgz`. Their SHA-256 values are in `package-tarball/SHA256SUMS.txt`; both npm SRI values match the registry metadata recorded at fetch time. `evidence/compiled-implementation-hashes.txt` shows the compiled `path-safety.js` and `grants.js` are byte-identical in the two tarballs, i.e. the same vulnerable code in both executed versions.
 
-The package-native PoC passed against `1.25.0` and `1.21.3`: in both runs the vulnerable case returned `OUTSIDE_WORKSPACE_MARKER` and the ordinary-workspace negative control rejected the path.
+The package-native PoC passed against `1.25.0` and `1.21.3`: in both runs the vulnerable case returned `OUTSIDE_WORKSPACE_MARKER`, and three controls passed — an absolute outside path was rejected (`CONTROL-A`), the same relative suffix inside a real workspace returned only the inside marker (`CONTROL-B1`), and the same suffix in an empty workspace did not return the outside marker (`CONTROL-B2`).
 
 See:
 - `evidence/package-native-bundled-run.log` — both versions, installed and executed from the bundled tarballs.
@@ -70,7 +70,7 @@ No numeric CVSS score or vector is asserted in this pack. Severity is stated qua
 - `evidence/source-snippets.md` — relevant source excerpts and blob hashes.
 - `evidence/source-validation.md` — historical source-only validation record, superseded for runtime status by package-native evidence.
 - `evidence/package-native-validation.md` and `evidence/package-native-repro-1.21.3.log` — package-native evidence for both tested versions.
-- `package-tarball/` — exact published `1.25.0` tarball and npm pack metadata.
+- `package-tarball/` — exact published `1.25.0` and `1.21.3` tarballs plus npm pack metadata for each.
 - `SHA256SUMS.txt` — integrity hashes for the proof-pack files.
 
 ## CVE posture

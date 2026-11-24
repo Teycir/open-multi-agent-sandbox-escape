@@ -1,0 +1,251 @@
+{
+  "_id": "@open-multi-agent/core@1.21.3",
+  "_rev": "31-c53d627a9becd7a49ffdf2710343e0b5",
+  "name": "@open-multi-agent/core",
+  "dist-tags": {
+    "latest": "1.25.0"
+  },
+  "versions": [
+    "1.4.0",
+    "1.4.1",
+    "1.4.2",
+    "1.5.0",
+    "1.6.0",
+    "1.7.0",
+    "1.8.0",
+    "1.8.1",
+    "1.9.0",
+    "1.10.0",
+    "1.11.0",
+    "1.12.0",
+    "1.12.1",
+    "1.13.0",
+    "1.14.0",
+    "1.15.0",
+    "1.16.0",
+    "1.16.1",
+    "1.17.0",
+    "1.18.0",
+    "1.19.0",
+    "1.20.0",
+    "1.21.0",
+    "1.21.1",
+    "1.21.2",
+    "1.21.3",
+    "1.22.0",
+    "1.23.0",
+    "1.24.0",
+    "1.25.0"
+  ],
+  "time": {
+    "created": "2026-05-09T08:02:49.493Z",
+    "modified": "2026-11-22T10:33:16.274Z",
+    "1.4.0": "2026-05-09T08:02:49.815Z",
+    "1.4.1": "2026-05-18T09:54:28.290Z",
+    "1.4.2": "2026-05-24T04:42:32.307Z",
+    "1.5.0": "2026-05-30T03:52:46.809Z",
+    "1.6.0": "2026-06-06T17:25:33.744Z",
+    "1.7.0": "2026-06-15T03:17:22.685Z",
+    "1.8.0": "2026-06-19T18:36:12.739Z",
+    "1.8.1": "2026-06-27T03:45:58.254Z",
+    "1.9.0": "2026-07-03T18:11:01.097Z",
+    "1.10.0": "2026-07-11T06:51:56.193Z",
+    "1.11.0": "2026-07-17T11:03:53.387Z",
+    "1.12.0": "2026-07-20T08:56:09.782Z",
+    "1.12.1": "2026-07-20T09:25:09.005Z",
+    "1.13.0": "2026-07-24T12:26:39.595Z",
+    "1.14.0": "2026-08-01T03:01:28.411Z",
+    "1.15.0": "2026-08-10T03:13:05.746Z",
+    "1.16.0": "2026-08-16T09:06:38.317Z",
+    "1.16.1": "2026-08-21T15:48:54.071Z",
+    "1.17.0": "2026-08-28T18:23:43.555Z",
+    "1.18.0": "2026-09-04T16:48:37.850Z",
+    "1.19.0": "2026-09-11T17:44:36.001Z",
+    "1.20.0": "2026-09-18T19:11:04.575Z",
+    "1.21.0": "2026-09-25T17:36:44.274Z",
+    "1.21.1": "2026-10-02T16:33:55.630Z",
+    "1.21.2": "2026-10-09T19:27:08.589Z",
+    "1.21.3": "2026-10-16T16:05:06.909Z",
+    "1.22.0": "2026-10-23T16:08:35.038Z",
+    "1.23.0": "2026-10-29T17:48:45.003Z",
+    "1.24.0": "2026-11-13T16:32:12.526Z",
+    "1.25.0": "2026-11-22T10:33:15.900Z"
+  },
+  "bugs": {
+    "url": "https://github.com/open-multi-agent/open-multi-agent/issues"
+  },
+  "author": "YuanASI <co@yuanasi.com> (Shenzhen YuanASI Technology Co., Ltd.)",
+  "license": "MIT",
+  "homepage": "https://github.com/open-multi-agent/open-multi-agent#readme",
+  "keywords": [
+    "ai",
+    "agent",
+    "multi-agent",
+    "orchestration",
+    "llm",
+    "claude",
+    "openai",
+    "mcp",
+    "tool-use",
+    "agent-framework"
+  ],
+  "repository": {
+    "url": "git+https://github.com/open-multi-agent/open-multi-agent.git",
+    "type": "git",
+    "directory": "packages/core"
+  },
+  "description": "Self-hosted TypeScript agent runtime with durable approvals and verifiable run records. Own it, approve it, audit it.",
+  "maintainers": [
+    "jackchen_me <chenkaijie02@gmail.com>"
+  ],
+  "readmeFilename": "README.md",
+  "_contentLength": 139935,
+  "version": "1.21.3",
+  "bin": {
+    "oma": "dist/cli/oma.js"
+  },
+  "dist": {
+    "shasum": "1ecbe7c832e913634302ac5f85f691fd18373886",
+    "tarball": "https://registry.npmjs.org/@open-multi-agent/core/-/core-1.21.3.tgz",
+    "fileCount": 631,
+    "integrity": "sha512-7MPzJkZ33SF0b1aAdJDJ1ZY6tD2ivvk8BTpsAUr79fD69qe76XtFPDERdB9dKg4ikKyNw9IvlqxLCQ453SI2+Q==",
+    "signatures": [
+      {
+        "sig": "MEQCIHIX9zfyquXuYWUpyt0LagJKZe0GFQcYq646cVSorSAzAiA4una2yOr7V14ZkjnFd6zM3OXAYYZqxqRblQKjF7TCiw==",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      },
+      {
+        "sig": "MEUCIBRsTc9b63JaHjJafBmfpcrGXbAVxFvpKVCFFyXm/007AiEAuFGPqGkq4lEth3SulFXqyGytgJulDpleCcdfGqhpzpc=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "attestations": {
+      "url": "https://registry.npmjs.org/-/npm/v1/attestations/@open-multi-agent%2fcore@1.21.3",
+      "provenance": {
+        "predicateType": "https://slsa.dev/provenance/v1"
+      }
+    },
+    "unpackedSize": 3560358
+  },
+  "main": "dist/index.js",
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./acp": {
+      "types": "./dist/acp.d.ts",
+      "import": "./dist/acp.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp.d.ts",
+      "import": "./dist/mcp.js"
+    },
+    "./eval": {
+      "types": "./dist/eval/index.d.ts",
+      "import": "./dist/eval/index.js"
+    },
+    "./shell": {
+      "types": "./dist/shell.d.ts",
+      "import": "./dist/shell.js"
+    },
+    "./ai-sdk": {
+      "types": "./dist/ai-sdk.d.ts",
+      "import": "./dist/ai-sdk.js"
+    },
+    "./process": {
+      "types": "./dist/process.d.ts",
+      "import": "./dist/process.js"
+    },
+    "./eval/file": {
+      "types": "./dist/eval/file.d.ts",
+      "import": "./dist/eval/file.js"
+    },
+    "./classifiers": {
+      "types": "./dist/classifiers.d.ts",
+      "import": "./dist/classifiers.js"
+    },
+    "./package.json": "./package.json",
+    "./observability": {
+      "types": "./dist/observability/index.d.ts",
+      "import": "./dist/observability/index.js"
+    },
+    "./observability/file": {
+      "types": "./dist/observability/file.d.ts",
+      "import": "./dist/observability/file.js"
+    }
+  },
+  "gitHead": "39eecb269746f939182e4235b84e1ebacbc2d4bb",
+  "scripts": {
+    "dev": "tsc --watch",
+    "lint": "tsc --noEmit -p tsconfig.lint.json",
+    "test": "vitest run",
+    "build": "tsc",
+    "test:e2e": "RUN_E2E=1 vitest run tests/e2e/",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run build",
+    "test:e2e:deepseek": "RUN_E2E=1 vitest run tests/e2e/deepseek-e2e.test.ts",
+    "test:semantic-routing-shadow": "RUN_E2E=1 vitest run --reporter=dot tests/e2e/semantic-routing-shadow.test.ts"
+  },
+  "_npmUser": "GitHub Actions <npm-oidc-no-reply@github.com>",
+  "_npmVersion": "11.19.0",
+  "directories": {},
+  "_nodeVersion": "24.21.0",
+  "dependencies": {
+    "zod": "^3.23.0",
+    "openai": "^6.49.0",
+    "@anthropic-ai/sdk": "^0.52.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "_hasShrinkwrap": false,
+  "devDependencies": {
+    "ai": "7.0.47",
+    "tsx": "4.21.0",
+    "vitest": "2.1.9",
+    "typescript": "5.9.3",
+    "@types/node": "22.19.15",
+    "@google/genai": "1.48.0",
+    "@ai-sdk/openai": "4.0.27",
+    "@ai-sdk/provider": "4.0.4",
+    "@vitest/coverage-v8": "2.1.9",
+    "@agentclientprotocol/sdk": "1.2.1",
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "@aws-sdk/client-bedrock-runtime": "3.1101.0"
+  },
+  "peerDependencies": {
+    "ai": "^5.0.0 || ^6.0.0 || ^7.0.0",
+    "@google/genai": "^1.48.0",
+    "@agentclientprotocol/sdk": "^1.2.0",
+    "@modelcontextprotocol/sdk": "^1.18.0",
+    "@aws-sdk/client-bedrock-runtime": "^3.700.0"
+  },
+  "peerDependenciesMeta": {
+    "ai": {
+      "optional": true
+    },
+    "@google/genai": {
+      "optional": true
+    },
+    "@agentclientprotocol/sdk": {
+      "optional": true
+    },
+    "@modelcontextprotocol/sdk": {
+      "optional": true
+    },
+    "@aws-sdk/client-bedrock-runtime": {
+      "optional": true
+    }
+  },
+  "_npmOperationalInternal": {
+    "tmp": "tmp/core_1.21.3_1792166706784_0.9490160021136789",
+    "host": "s3://npm-registry-packages-npm-production"
+  }
+}
