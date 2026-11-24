@@ -30,9 +30,12 @@ Files:
   evidence/package-native-install.log
   evidence/package-native-repro.log
   evidence/package-native-repro-1.21.3.log
+  evidence/package-native-bundled-run.log
+  evidence/compiled-implementation-hashes.txt
   evidence/package-native-npm-ls.json
   evidence/package-tarball-SHA256SUMS.txt
   evidence/package-tarball-npm-pack-metadata.json
   package-tarball/open-multi-agent-core-1.25.0.tgz
+  package-tarball/open-multi-agent-core-1.21.3.tgz
   MANIFEST.txt
   SHA256SUMS.txt

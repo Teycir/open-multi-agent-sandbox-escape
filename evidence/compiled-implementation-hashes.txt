@@ -1,0 +1,50 @@
+# Compiled implementation evidence (extracted from the bundled tarballs)
+generated_utc: 2026-11-24T01:12:48Z
+
+## $v1.25.0
+e83f0c7b55c6ecbe0a78bd00a97a32348d187ebf34c7377607f8b6132a28ff03  dist/tool/built-in/path-safety.js (1.25.0)
+fbaa20cdd6fcbe1fee7721b8c9dfd765bca0096d7e75817d9cca11cf82626960  dist/tool/grants.js (1.25.0)
+-- path-safety.js root resolution --
+1:import { mkdir, readlink, realpath, stat } from 'fs/promises';
+13:export const DEFAULT_WORKSPACE_DIRNAME = '.agent-workspace';
+19:export function defaultWorkspaceDir() {
+20:    return resolve(process.cwd(), DEFAULT_WORKSPACE_DIRNAME);
+35:    const root = resolve(context.cwd ?? defaultWorkspaceDir());
+38:        realRoot = await realpath(root);
+55:            realRoot = await realpath(root);
+74:        realCandidate = await realpathTolerant(candidate, { hops: 0 });
+94: * realpath walks itself are bounded by the kernel, which reports ELOOP.
+98:async function realpathTolerant(path, state) {
+100:        const real = await realpath(path);
+101:        // Native realpath accepts a symlink whose target ends in a separator even
+117:        const realParent = await realpathTolerant(parent, state);
+119:        // realpath also fails on a dangling symlink, which exists even though its
+156:        current = await realpathTolerant(join(current, part), state);
+-- grants.js presets --
+8:    readonly: ['file_read', 'grep', 'glob'],
+9:    readwrite: ['file_read', 'file_write', 'file_edit', 'grep', 'glob'],
+10:    full: ['file_read', 'file_write', 'file_edit', 'grep', 'glob', 'bash'],
+
+## $v1.21.3
+e83f0c7b55c6ecbe0a78bd00a97a32348d187ebf34c7377607f8b6132a28ff03  dist/tool/built-in/path-safety.js (1.21.3)
+fbaa20cdd6fcbe1fee7721b8c9dfd765bca0096d7e75817d9cca11cf82626960  dist/tool/grants.js (1.21.3)
+-- path-safety.js root resolution --
+1:import { mkdir, readlink, realpath, stat } from 'fs/promises';
+13:export const DEFAULT_WORKSPACE_DIRNAME = '.agent-workspace';
+19:export function defaultWorkspaceDir() {
+20:    return resolve(process.cwd(), DEFAULT_WORKSPACE_DIRNAME);
+35:    const root = resolve(context.cwd ?? defaultWorkspaceDir());
+38:        realRoot = await realpath(root);
+55:            realRoot = await realpath(root);
+74:        realCandidate = await realpathTolerant(candidate, { hops: 0 });
+94: * realpath walks itself are bounded by the kernel, which reports ELOOP.
+98:async function realpathTolerant(path, state) {
+100:        const real = await realpath(path);
+101:        // Native realpath accepts a symlink whose target ends in a separator even
+117:        const realParent = await realpathTolerant(parent, state);
+119:        // realpath also fails on a dangling symlink, which exists even though its
+156:        current = await realpathTolerant(join(current, part), state);
+-- grants.js presets --
+8:    readonly: ['file_read', 'grep', 'glob'],
+9:    readwrite: ['file_read', 'file_write', 'file_edit', 'grep', 'glob'],
+10:    full: ['file_read', 'file_write', 'file_edit', 'grep', 'glob', 'bash'],

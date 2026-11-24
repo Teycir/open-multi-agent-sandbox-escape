@@ -1,1 +1,2 @@
-c0a722045bb4e52d5830706d174d128526da32bd0d56914a32d02a3ad982a515  ./package-tarball/open-multi-agent-core-1.25.0.tgz
+c0a722045bb4e52d5830706d174d128526da32bd0d56914a32d02a3ad982a515  open-multi-agent-core-1.25.0.tgz
+f19e41362014a3d8dad140dee8007f5cb9e2c9b2f5ac9fac8778033478fd153a  open-multi-agent-core-1.21.3.tgz

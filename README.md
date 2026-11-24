@@ -10,13 +10,16 @@ If a repository supplies `.agent-workspace` as a symlink to `/`, OMA resolves th
 
 ## Why this is a distinct candidate
 
-The existing `CVE-2026-108600` concerns `file_write` through attacker-planted dangling symlinks in versions 1.5.0–1.21.2. This candidate concerns the sandbox root itself and read-only `file_read`; package-native runs reproduced it in 1.21.3 and 1.25.0. The mechanics and tested releases differ, but a CNA may still decide that it is related to, or covered by, the earlier issue.
+The existing `CVE-2026-108600` is publicly described (per the advisory text reviewed during this audit; not independently re-verified here) as `file_write` through attacker-planted dangling symlinks in versions 1.5.0–1.21.2. This candidate concerns the sandbox root itself and read-only `file_read`; package-native runs reproduced it in 1.21.3 and 1.25.0. The mechanics and tested releases differ, but a CNA may still decide that it is related to, or covered by, the earlier issue.
 
 ## Package-native validation
 
-The published `@open-multi-agent/core@1.25.0` tarball is included at `package-tarball/open-multi-agent-core-1.25.0.tgz`. Its SHA-256 is `c0a722045bb4e52d5830706d174d128526da32bd0d56914a32d02a3ad982a515`; the computed SHA-512 SRI matches the npm pack metadata. The package-native PoC passed against `1.25.0` and `1.21.3`: in both runs the vulnerable case returned `OUTSIDE_WORKSPACE_MARKER` and the ordinary-workspace negative control rejected the path.
+Both published tarballs are included: `package-tarball/open-multi-agent-core-1.25.0.tgz` and `package-tarball/open-multi-agent-core-1.21.3.tgz`. Their SHA-256 values are in `package-tarball/SHA256SUMS.txt`; both npm SRI values match the registry metadata recorded at fetch time. `evidence/compiled-implementation-hashes.txt` shows the compiled `path-safety.js` and `grants.js` are byte-identical in the two tarballs, i.e. the same vulnerable code in both executed versions.
+
+The package-native PoC passed against `1.25.0` and `1.21.3`: in both runs the vulnerable case returned `OUTSIDE_WORKSPACE_MARKER` and the ordinary-workspace negative control rejected the path.
 
 See:
+- `evidence/package-native-bundled-run.log` — both versions, installed and executed from the bundled tarballs.
 - `evidence/package-native-validation.md` — `1.25.0` package-native run, tarball hash and output.
 - `evidence/package-native-repro-1.21.3.log` — `1.21.3` package-native run, npm integrity and output.
 - `cve-submission/range-verification.md` — exact source tags and tested-version limits.
@@ -47,6 +50,15 @@ The PoC creates and removes only its own temporary files. It does not read real 
 ## Attack conditions and impact
 
 A victim must use a repository/workspace containing the symlink, run OMA with the default or otherwise attacker-controlled workspace root, and be induced to invoke `file_read` on a path under that root. Files readable by the OMA process but outside the intended workspace may be disclosed to the agent and its model context/provider. This is not an OS privilege escalation and does not bypass operating-system permissions.
+
+## What is and is not independently verifiable here
+
+- Bundle-verifiable: both tarballs, their hashes, and the compiled implementation inside them.
+- Log-backed: the runtime results (environment, `npm ls`, stdout, exit codes recorded verbatim).
+- Session-recorded only: per-tag source blob SHAs, and the `CVE-2026-108600` description.
+- Not claimed: runtime behaviour of `1.22.0`–`1.24.0`, and behaviour of any version outside `1.21.3`–`1.25.0`.
+
+Any CVSS score is indicative and assumes `UI:R`; the vector is stated so it can be recomputed.
 
 ## Repository contents
 

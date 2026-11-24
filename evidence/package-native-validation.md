@@ -44,4 +44,4 @@ tool output:            1	OUTSIDE_WORKSPACE_MARKER
 
 ## Lower-bound run
 
-The same PoC was also executed against published `@open-multi-agent/core@1.21.3`. It returned the outside marker and rejected the normal-workspace control. See `package-native-repro-1.21.3.log` for the version, Node/npm/OS details, npm registry integrity, `npm ls`, stdout and exit code. The exact `1.21.3` tarball is not included in this bundle; its registry integrity is recorded in that log.
+The same PoC was also executed against published `@open-multi-agent/core@1.21.3`. It returned the outside marker and rejected the normal-workspace control. See `package-native-repro-1.21.3.log` for the version, Node/npm/OS details, npm registry integrity, `npm ls`, stdout and exit code. Correction (superseding the sentence previously here): the `1.21.3` tarball **is now included** at `package-tarball/open-multi-agent-core-1.21.3.tgz` (SHA-256 `f19e41362014a3d8dad140dee8007f5cb9e2c9b2f5ac9fac8778033478fd153a`, SRI matches the registry value in that log), and both versions were re-run from the bundled files — see `package-native-bundled-run.log`.
