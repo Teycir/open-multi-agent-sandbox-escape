@@ -1,0 +1,20 @@
+# Package-native run — @open-multi-agent/core@1.21.3 (lower bound of claimed range)
+timestamp_utc: 2026-11-24T00:58:46Z
+node: v24.18.0
+npm: 11.16.0
+os: Linux 6.14.0-37-generic x86_64
+registry_integrity: sha512-7MPzJkZ33SF0b1aAdJDJ1ZY6tD2ivvk8BTpsAUr79fD69qe76XtFPDERdB9dKg4ikKyNw9IvlqxLCQ453SI2+Q==
+registry_shasum: 1ecbe7c832e913634302ac5f85f691fd18373886
+--- npm ls ---
+oma-range1213@1.0.0 /tmp/opencode/oma-range1213
+└── @open-multi-agent/core@1.21.3
+
+--- node repro.mjs ---
+CONTROL: normal workspace rejected the outside path
+VULNERABLE: file_read returned OUTSIDE_WORKSPACE_MARKER
+workspace lexical path: /tmp/oma-root-symlink-poc-5Qoe3n/project/.agent-workspace
+workspace real path:   /
+requested path:        /tmp/oma-root-symlink-poc-5Qoe3n/project/.agent-workspace/tmp/oma-root-symlink-poc-5Qoe3n/outside/marker.txt
+marker path:            /tmp/oma-root-symlink-poc-5Qoe3n/outside/marker.txt
+tool output:            1	OUTSIDE_WORKSPACE_MARKER
+exit: 0

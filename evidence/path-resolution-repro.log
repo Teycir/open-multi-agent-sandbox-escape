@@ -1,0 +1,25 @@
+Source-logic reproduction (Node.js v22.16.0, Linux)
+=====================================================
+
+This is a direct reproduction of the path-resolution and containment logic visible
+in packages/core/src/tool/built-in/path-safety.ts. It is NOT an execution of the
+published @open-multi-agent/core npm tarball or fileReadTool.
+
+Observed values:
+  root              = /tmp/oma-root-link-check-GikjIY/project/.agent-workspace
+  realRoot          = /
+  candidate         = /tmp/oma-root-link-check-GikjIY/project/.agent-workspace/tmp/oma-root-link-check-GikjIY/outside.txt
+  realCandidate     = /tmp/oma-root-link-check-GikjIY/outside.txt
+  lexicallyWithin   = true
+  resolvedWithin    = true
+  read              = OUTSIDE_WORKSPACE_MARKER
+
+Interpretation:
+- The lexical candidate is beneath the unresolved workspace path.
+- realpath(root) follows .agent-workspace -> /.
+- realpath(candidate) follows the same symlink and resolves to the outside marker.
+- isWithin(realCandidate, realRoot) accepts it because the real root is /.
+- Node readFile() then reads the marker outside the intended workspace.
+
+The package-native reproduction remains in cve-submission/pocs/repro.mjs and
+must be run against @open-multi-agent/core@1.25.0 before external submission.

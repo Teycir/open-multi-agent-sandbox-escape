@@ -1,0 +1,6 @@
+root symlink target: /
+requested path: /tmp/oma-file-read-root-link-lCSg3O/project/.agent-workspace/tmp/oma-file-read-root-link-lCSg3O/outside-marker.txt
+tool isError: false
+tool data: 1	OUTSIDE_WORKSPACE_MARKER
+negative control isError: true
+PASS: file_read source-equivalent execution disclosed outside marker only when root is symlinked

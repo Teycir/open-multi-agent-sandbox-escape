@@ -1,0 +1,8 @@
+root: /tmp/oma-symlink-sandbox-validation-Py7jjZ/project/.agent-workspace
+realRoot: /
+requested: /tmp/oma-symlink-sandbox-validation-Py7jjZ/project/.agent-workspace/tmp/oma-symlink-sandbox-validation-Py7jjZ/outside-marker.txt
+resolved candidate: /tmp/oma-symlink-sandbox-validation-Py7jjZ/outside-marker.txt
+accepted: true
+read: OUTSIDE_WORKSPACE_MARKER
+negative control accepted: false
+PASS: root symlink escape reproduced; ordinary-root control rejected

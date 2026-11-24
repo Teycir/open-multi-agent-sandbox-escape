@@ -1,0 +1,43 @@
+# Package-native validation (executed)
+
+**Status: PASSED** — the PoC was executed against the published npm tarball, not source-equivalent code.
+
+| Item | Value |
+|---|---|
+| Verified at (UTC) | 2026-11-24T00:55:32Z |
+| Node | v24.18.0 |
+| npm | 11.16.0 |
+| Host | Linux 6.14.0-37-generic x86_64 |
+| Package | `@open-multi-agent/core@1.25.0` (pinned) |
+| Tarball | `package-tarball/open-multi-agent-core-1.25.0.tgz` |
+| SHA-256 | `c0a722045bb4e52d5830706d174d128526da32bd0d56914a32d02a3ad982a515` |
+| npm integrity | `sha512-5l2AOQnvt7Ebgmxkr355YZU40LkQO6o/RKAr9w0jNWoozyiyBiz1N97GYeXDIZ6xCzLUtFPH9M/4b/Fy1anW+g==` |
+| Install result | 1 package installed, 0 vulnerabilities |
+
+## Procedure
+
+```bash
+bash scripts/fetch-package-tarball.sh
+mkdir oma-npmtest && cd oma-npmtest && npm init -y
+npm install /path/to/open-multi-agent-core-1.25.0.tgz
+cp ../cve-submission/pocs/repro.mjs .
+node repro.mjs
+```
+
+## Verbatim output
+
+```
+CONTROL: normal workspace rejected the outside path
+VULNERABLE: file_read returned OUTSIDE_WORKSPACE_MARKER
+workspace lexical path: /tmp/oma-root-symlink-poc-erQSB6/project/.agent-workspace
+workspace real path:   /
+requested path:        /tmp/oma-root-symlink-poc-erQSB6/project/.agent-workspace/tmp/oma-root-symlink-poc-erQSB6/outside/marker.txt
+marker path:            /tmp/oma-root-symlink-poc-erQSB6/outside/marker.txt
+tool output:            1	OUTSIDE_WORKSPACE_MARKER
+```
+
+## Interpretation
+
+- Negative control passed: an ordinary `.agent-workspace` directory rejected the same outside path.
+- Vulnerable case passed: with `.agent-workspace` as a symlink to `/`, the shipped `fileReadTool` returned the out-of-workspace marker file.
+- Exit code 0. The PoC is non-destructive: it creates and removes only its own temp files.

@@ -1,0 +1,7 @@
+CONTROL: normal workspace rejected the outside path
+VULNERABLE: file_read returned OUTSIDE_WORKSPACE_MARKER
+workspace lexical path: /tmp/oma-root-symlink-poc-erQSB6/project/.agent-workspace
+workspace real path:   /
+requested path:        /tmp/oma-root-symlink-poc-erQSB6/project/.agent-workspace/tmp/oma-root-symlink-poc-erQSB6/outside/marker.txt
+marker path:            /tmp/oma-root-symlink-poc-erQSB6/outside/marker.txt
+tool output:            1	OUTSIDE_WORKSPACE_MARKER

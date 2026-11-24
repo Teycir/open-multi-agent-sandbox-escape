@@ -1,0 +1,38 @@
+OMA sandbox-root symlink escape — submission manifest
+======================================================
+
+Candidate: built-in filesystem sandbox accepts attacker-controlled symlink as root
+Product: @open-multi-agent/core
+Repository: open-multi-agent/open-multi-agent
+Source verified: tags v1.21.3, v1.22.0, v1.23.0, v1.24.0, v1.25.0
+Status: package-native confirmed against @open-multi-agent/core@1.25.0 tarball
+CVE ID: none assigned
+
+Files:
+  README.md
+  PACKAGE-TARBALL-INSTRUCTIONS.md
+  scripts/fetch-package-tarball.sh
+  cve-submission/advisory.md
+  cve-submission/report.md
+  cve-submission/attack-path-simple.md
+  cve-submission/range-verification.md
+  cve-submission/pocs/repro.mjs
+  evidence/source-snippets.md
+  evidence/source-validation.md
+  evidence/path-resolution-repro.log
+  evidence/sandbox-execution-validation.md
+  evidence/source-repro.mjs
+  evidence/source-repro.log
+  evidence/source-file-read-repro.mjs
+  evidence/source-file-read-repro.log
+  evidence/npm-install.log
+  evidence/package-native-validation.md
+  evidence/package-native-install.log
+  evidence/package-native-repro.log
+  evidence/package-native-repro-1.21.3.log
+  evidence/package-native-npm-ls.json
+  evidence/package-tarball-SHA256SUMS.txt
+  evidence/package-tarball-npm-pack-metadata.json
+  package-tarball/open-multi-agent-core-1.25.0.tgz
+  MANIFEST.txt
+  SHA256SUMS.txt

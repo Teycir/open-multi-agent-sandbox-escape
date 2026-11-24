@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "name": "oma-npmtest",
+  "dependencies": {
+    "@open-multi-agent/core": {
+      "version": "1.25.0",
+      "resolved": "file:./package-tarball/open-multi-agent-core-1.25.0.tgz",
+      "overridden": false
+    }
+  }
+}
