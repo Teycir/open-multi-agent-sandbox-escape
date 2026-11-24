@@ -1,9 +1,10 @@
-8ef1b9627d6c3ab2fadefc6158de6a99bfb2b93076b903305e78b29ff7763d3f  ./cve-submission/advisory.md
-612a852430e72c6f36722675ed4a1a8aa325c7db807cb6497d6d6b80125b47f7  ./cve-submission/attack-path-simple.md
+16714b3005fc33e1cf721487b137f088892685b7fc3559c3de488622b34aa3aa  ./cve-submission/advisory.md
+7a8435e992149c3ae4fde97851a6c21b54f5c74a5d51a54685f132694b03e50e  ./cve-submission/attack-path-simple.md
 731a88b90308879d93c4657153347354493ac2245b385bfae298edf54b533d43  ./cve-submission/pocs/repro.mjs
 e57a9761741572cb1967923ec07d6d612894fae32dbffb1d25cbd00c4e2bd823  ./cve-submission/range-verification.md
-c7fd00ef8e94a6e215eb654582e3c981d448f42b8dc2f8b386a8e1bc9d6c00ac  ./cve-submission/report.md
+b81213228569945b55fb744477b2b41e4fb9fe146de93731180b1b673f4b7258  ./cve-submission/report.md
 50e71ca9fcbbce445fbca4ae542ebbd35147b223d034bffa227c4c07a9680ca1  ./evidence/compiled-implementation-hashes.txt
+d78e1282ad34a413f79b6757b12cea1d311887c34ae985aff5a624d2e45319e1  ./evidence/git-tracked-symlink-check.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./evidence/npm-install.log
 c531746873ea1d0cf54a0e4a6360feab8dea13100a47174727cbb7152c074ef6  ./evidence/package-native-bundled-run.log
 85349c3049f1e8000f88270592245592d510374ce6a36aa47e1ca87e4f5a05dd  ./evidence/package-native-install.log
@@ -23,10 +24,11 @@ b22fb9b9a8140090fa22632185b727815b04a4290a531999221631a3d25dcf6e  ./evidence/sou
 8ddb6ab2bbf86760ba1c69cadcc2e1393a586049b59521f42c27c8e4077f1c81  ./evidence/source-snippets.md
 477435620531936bbb3d166e9a914dc4bd556a9d0b71607bec6f57927b27a557  ./evidence/source-validation.md
 4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97  ./.gitignore
-079eb4ae0896de5612002f7fe2b73e6362823404d15473facc67171fa869fe05  ./MANIFEST.txt
+31d1c1e3fcdea47f418922871959843753f59140e083d23f2d3d9ae246257206  ./MANIFEST.txt
 26d4d67cb9edf6e7346cb1735a4355bbc8f0334e2acc011b2e38b53d75145673  ./PACKAGE-TARBALL-INSTRUCTIONS.md
 3efd108e945386ff0bc6e568a53acdfc6dfc7cbd63414cfb84dcb7d0449b912b  ./package-tarball/npm-pack-metadata.json
 f19e41362014a3d8dad140dee8007f5cb9e2c9b2f5ac9fac8778033478fd153a  ./package-tarball/open-multi-agent-core-1.21.3.tgz
 c0a722045bb4e52d5830706d174d128526da32bd0d56914a32d02a3ad982a515  ./package-tarball/open-multi-agent-core-1.25.0.tgz
-8693e3793d3bb441be477aaaaaa1a7a24d18da09381e6d09f6f4e290d2c3e201  ./README.md
+ccd43c0c9ad7e381477543c8fd0bcb52fd12ee1d758f0bf8c1694eefd8fe87f0  ./package-tarball/SHA256SUMS.txt
+c5a67b6037b333d70ddf637051f85efe7c165653fc28b09daecab03946246b78  ./README.md
 81b536d39929764d6afd9b86779fa6bb79a44643fb3fa0f410fd834573e964c4  ./scripts/fetch-package-tarball.sh

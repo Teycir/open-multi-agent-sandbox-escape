@@ -1,0 +1,28 @@
+# Supply mechanism: does the project's .gitignore stop a tracked .agent-workspace symlink?
+timestamp_utc: 2026-11-24T01:26:28Z
+git: git version 2.43.0
+
+## Upstream .gitignore (raw.githubusercontent.com/open-multi-agent/open-multi-agent/main/.gitignore)
+relevant line: '.agent-workspace/'  (trailing slash present)
+
+## Experiment: gitignore pattern vs. whether a symlink gets staged by plain 'git add -A'
+A symlink is stored as a blob (mode 120000), never as a tree, so a trailing-slash
+(directory-only) pattern does not match it.
+
+pattern='.agent-workspace/'    staged_by_plain_add='.agent-workspace .gitignore ' committed_mode=120000
+pattern='.agent-workspace'     staged_by_plain_add='.gitignore '                  committed_mode=untracked
+pattern='.agent-workspace/**'  staged_by_plain_add='.agent-workspace .gitignore ' committed_mode=120000
+
+Note: after commit the index is empty, so the listing above is what the commit contains.
+
+## Checkout behaviour
+A committed symlink is checked out as a symlink and resolves to the host filesystem:
+  lrwxrwxrwx 1 teycir teycir 1 nov.  24 02:23 /tmp/opencode/gitsym/clone/.agent-workspace -> /
+  readlink: /
+  lstat is symlink: yes
+  resolves to host root: yes
+
+## Conclusion for the report
+- Upstream uses '.agent-workspace/' so plain 'git add -A' stages the symlink; 'git add -f' is NOT required.
+- A force-add is only needed under the no-trailing-slash form '.agent-workspace'.
+- Either way a committed symlink is checked out as a symlink, so a normal clone delivers the malicious root.

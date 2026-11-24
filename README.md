@@ -58,7 +58,7 @@ A victim must use a repository/workspace containing the symlink, run OMA with th
 - Session-recorded only: per-tag source blob SHAs, and the `CVE-2026-108600` description.
 - Not claimed: runtime behaviour of `1.22.0`–`1.24.0`, and behaviour of any version outside `1.21.3`–`1.25.0`.
 
-Any CVSS score is indicative and assumes `UI:R`; the vector is stated so it can be recomputed.
+No numeric CVSS score or vector is asserted in this pack. Severity is stated qualitatively (impact depends on whether the process can read a genuinely sensitive file, and on `UI:R`), so the CNA can score it on agreed facts.
 
 ## Repository contents
 
