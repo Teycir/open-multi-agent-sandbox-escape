@@ -2,7 +2,7 @@
 
 **Target:** `open-multi-agent/open-multi-agent`, `@open-multi-agent/core`  
 **Candidate:** Built-in filesystem sandbox accepts a symlink as its root and then treats the symlink target as the security boundary.  
-**Status:** Source-confirmed and package-native reproduced against published `@open-multi-agent/core` packages `1.21.3` and `1.25.0`. This is a vulnerability candidate; no CVE ID has been assigned. VulnCheck submission prepared 2026-11-28, not yet submitted.
+**Status:** Source-confirmed and package-native reproduced against published `@open-multi-agent/core` packages `1.21.3` and `1.25.0`. This is a vulnerability candidate; no CVE ID has been assigned. Submitted to VulnCheck on 2026-11-28, tracking ID `8f436f9b-0207-4de9-ab64-2a42e7b76985`.
 
 ## Contents
 
@@ -34,7 +34,7 @@ All times are UTC. Each row points at the artifact in this pack that records it;
 | 2026-11-24 01:40 | Canonical run: both bundled versions installed from the bundled file, three controls pass, `VULNERABLE` on both | `evidence/package-native-bundled-run.log` |
 | 2026-11-24 01:54 | Disclosure email sent to the maintainer address named in `.github/SECURITY.md`, with `open-multi-agent-cve-v6-submission.zip` attached | [`cna/vendor-notice-20261124T015427Z.eml`](cna/vendor-notice-20261124T015427Z.eml) |
 | 2026-11-24 20:38 | MIT license added; the original pack ends at commit `fd08da4` | `git log` |
-| 2026-11-28 | VulnCheck submission prepared from this pack — **not yet submitted** | this README |
+| 2026-11-28 | VulnCheck submission filed from this pack; tracking ID `8f436f9b-0207-4de9-ab64-2a42e7b76985`. No CVE ID assigned | this README |
 
 The vendor notice went to `jack@yuanasi.com` from `teycir@protonmail.com` (message ID `<RbuuOQBjPHODoz38VIVpw85FYg5wBNusKGTA9BuRRVuVKbmyjJXwSyoNnhxBU0gbKdV16zxOeQNNhmE8gjtX0Yd1bjrVcDGEBZu4jOq9GxA=@protonmail.com>`). At the time of sending, that email stated the finding had not been published anywhere else. No reply is recorded in this pack. The email predates the license commit, so the attached `v6` bundle is the pack as of commit `b431183` — it does not contain `LICENSE`, this timeline, or the copy of the email itself.
 
