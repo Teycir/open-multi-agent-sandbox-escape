@@ -36,7 +36,7 @@ All times are UTC. Each row points at the artifact in this pack that records it;
 | 2026-11-24 20:38 | MIT license added; the original pack ends at commit `fd08da4` | `git log` |
 | 2026-11-28 11:35 | VulnCheck submission filed from this pack; tracking ID `8f436f9b-0207-4de9-ab64-2a42e7b76985` | [`cna/vulncheck-acknowledgement-20261128.md`](cna/vulncheck-acknowledgement-20261128.md) |
 | 2026-11-28 | VulnCheck acknowledged receipt — "logged for review", investigation pending. No CVE ID assigned | [`cna/vulncheck-acknowledgement-20261128.md`](cna/vulncheck-acknowledgement-20261128.md) |
-| 2026-11-28 | Report repository made public — **only after the VulnCheck form was submitted**. It was private for the whole audit and the vendor correspondence, so nothing in this pack was published before the submission | GitHub repository visibility |
+| 2026-11-28 | Report repository made public — **a manual visibility change by the reporter, made only after the VulnCheck form was submitted**; nothing was published automatically. The repo was private for the whole audit and the vendor correspondence, so none of this pack existed publicly before the submission | GitHub repository visibility; reporter |
 
 The vendor notice went to `jack@yuanasi.com` from `teycir@protonmail.com` (message ID `<RbuuOQBjPHODoz38VIVpw85FYg5wBNusKGTA9BuRRVuVKbmyjJXwSyoNnhxBU0gbKdV16zxOeQNNhmE8gjtX0Yd1bjrVcDGEBZu4jOq9GxA=@protonmail.com>`). At the time of sending, that email stated the finding had not been published anywhere else. No reply is recorded in this pack. The email predates the license commit, so the attached `v6` bundle is the pack as of commit `b431183` — it does not contain `LICENSE`, this timeline, or the copy of the email itself.
 
