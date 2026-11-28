@@ -2,7 +2,41 @@
 
 **Target:** `open-multi-agent/open-multi-agent`, `@open-multi-agent/core`  
 **Candidate:** Built-in filesystem sandbox accepts a symlink as its root and then treats the symlink target as the security boundary.  
-**Status:** Source-confirmed and package-native reproduced against published `@open-multi-agent/core` packages `1.21.3` and `1.25.0`. This is a vulnerability candidate; no CVE ID has been assigned.
+**Status:** Source-confirmed and package-native reproduced against published `@open-multi-agent/core` packages `1.21.3` and `1.25.0`. This is a vulnerability candidate; no CVE ID has been assigned. VulnCheck submission prepared 2026-11-28, not yet submitted.
+
+## Contents
+
+- [Timeline](#timeline)
+- [Finding](#finding)
+- [Why this is a distinct candidate](#why-this-is-a-distinct-candidate)
+- [Package-native validation](#package-native-validation)
+- [Reproduce locally](#reproduce-locally)
+- [Attack conditions and impact](#attack-conditions-and-impact)
+- [What is and is not independently verifiable here](#what-is-and-is-not-independently-verifiable-here)
+- [Repository contents](#repository-contents)
+- [CVE posture](#cve-posture)
+- [Suggested remediation](#suggested-remediation)
+
+## Timeline
+
+All times are UTC. Each row points at the artifact in this pack that records it; nothing here is dated from memory.
+
+| Date (UTC) | Event | Source |
+|---|---|---|
+| 2026-10-09 | `1.21.2` published to npm — last release in the `CVE-2026-108600` affected range | npm registry metadata |
+| 2026-10-16 | `1.21.3` published; the third-party advisory for `CVE-2026-108600` names it as the fix release, yet the root-symlink variant is present in it | npm registry; `cve-submission/range-verification.md` |
+| 2026-10-23 → 2026-11-13 | `1.22.0`, `1.23.0`, `1.24.0` published with an identical `path-safety.ts` blob — source-sampled only, not executed | `cve-submission/range-verification.md` |
+| 2026-11-22 10:33 | `1.25.0` published — latest release at the time of the audit | npm registry |
+| 2026-11-24 00:55 | `1.25.0` installed package-native from the downloaded tarball; install log captured | `evidence/package-native-install.log` |
+| 2026-11-24 00:58 | First `1.21.3` package-native run (single control; superseded by the 01:40 run) | `evidence/package-native-repro-1.21.3.log` |
+| 2026-11-24 01:12 | Compiled `path-safety.js` and `grants.js` hashes compared across both tarballs: byte-identical | `evidence/compiled-implementation-hashes.txt` |
+| 2026-11-24 01:26 | Supply path verified: a tracked `.agent-workspace` symlink is not excluded by the `.gitignore` pattern (git 2.43.0) | `evidence/git-tracked-symlink-check.log` |
+| 2026-11-24 01:40 | Canonical run: both bundled versions installed from the bundled file, three controls pass, `VULNERABLE` on both | `evidence/package-native-bundled-run.log` |
+| 2026-11-24 01:54 | Disclosure email sent to the maintainer address named in `.github/SECURITY.md`, with `open-multi-agent-cve-v6-submission.zip` attached | [`cna/vendor-notice-20261124T015427Z.eml`](cna/vendor-notice-20261124T015427Z.eml) |
+| 2026-11-24 20:38 | MIT license added; the original pack ends at commit `fd08da4` | `git log` |
+| 2026-11-28 | VulnCheck submission prepared from this pack — **not yet submitted** | this README |
+
+The vendor notice went to `jack@yuanasi.com` from `teycir@protonmail.com` (message ID `<RbuuOQBjPHODoz38VIVpw85FYg5wBNusKGTA9BuRRVuVKbmyjJXwSyoNnhxBU0gbKdV16zxOeQNNhmE8gjtX0Yd1bjrVcDGEBZu4jOq9GxA=@protonmail.com>`). At the time of sending, that email stated the finding had not been published anywhere else. No reply is recorded in this pack. The email predates the license commit, so the attached `v6` bundle is the pack as of commit `b431183` — it does not contain `LICENSE`, this timeline, or the copy of the email itself.
 
 ## Finding
 
@@ -73,7 +107,8 @@ No numeric CVSS score or vector is asserted in this pack. Severity is stated qua
 - `evidence/source-validation.md` — historical source-only validation record, superseded for runtime status by package-native evidence.
 - `evidence/package-native-bundled-run.log` — canonical package-native evidence for both tested versions (install provenance, three controls, stdout). `package-native-validation.md` and the per-version `package-native-repro*.log` files are the earlier, narrower runs.
 - `package-tarball/` — exact published `1.25.0` and `1.21.3` tarballs plus npm pack metadata for each.
-- `SHA256SUMS.txt` — integrity hashes for the proof-pack files.
+- `cna/vendor-notice-20261124T015427Z.eml` — the disclosure email as sent, with headers, body and attachment name; linked from the [timeline](#timeline).
+- `SHA256SUMS.txt` — integrity hashes for every file in the pack except itself.
 
 ## CVE posture
 
