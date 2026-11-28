@@ -110,6 +110,7 @@ No numeric CVSS score or vector is asserted in this pack. Severity is stated qua
 - `package-tarball/` — exact published `1.25.0` and `1.21.3` tarballs plus npm pack metadata for each.
 - `cna/vendor-notice-20261124T015427Z.eml` — the disclosure email as sent, with headers, body and attachment name; linked from the [timeline](#timeline).
 - `cna/vulncheck-acknowledgement-20261128.md` — the VulnCheck receipt acknowledgement, transcribed from the email (no `.eml` archived).
+- `cna/vulncheck-submission.md` — the answer given to each submission-form field, so the filing can be reproduced.
 - `SHA256SUMS.txt` — integrity hashes for every file in the pack except itself.
 
 ## CVE posture

@@ -9,7 +9,7 @@ Runtime verified: published tarballs 1.21.3 and 1.25.0, both bundled and execute
 Status: package-native reproduced on both tested versions; controls A, B1 and B2 pass on both
 CVE ID: none assigned
 
-Files (39 entries; SHA256SUMS.txt covers every file except itself, MANIFEST.txt covers every file except itself):
+Files (40 entries; SHA256SUMS.txt covers every file except itself, MANIFEST.txt covers every file except itself):
   .gitignore
   LICENSE
   PACKAGE-TARBALL-INSTRUCTIONS.md
@@ -17,6 +17,7 @@ Files (39 entries; SHA256SUMS.txt covers every file except itself, MANIFEST.txt 
   SHA256SUMS.txt
   cna/vendor-notice-20261124T015427Z.eml
   cna/vulncheck-acknowledgement-20261128.md
+  cna/vulncheck-submission.md
   cve-submission/advisory.md
   cve-submission/attack-path-simple.md
   cve-submission/pocs/repro.mjs
