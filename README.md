@@ -2,7 +2,7 @@
 
 **Target:** `open-multi-agent/open-multi-agent`, `@open-multi-agent/core`  
 **Candidate:** Built-in filesystem sandbox accepts a symlink as its root and then treats the symlink target as the security boundary.  
-**Status:** Source-confirmed and package-native reproduced against published `@open-multi-agent/core` packages `1.21.3` and `1.25.0`. This is a vulnerability candidate; no CVE ID has been assigned. Submitted to VulnCheck on 2026-11-28, tracking ID `8f436f9b-0207-4de9-ab64-2a42e7b76985`.
+**Status:** Source-confirmed and package-native reproduced against published `@open-multi-agent/core` packages `1.21.3` and `1.25.0`. This is a vulnerability candidate; no CVE ID has been assigned. Submitted to VulnCheck on 2026-11-28, tracking ID `8f436f9b-0207-4de9-ab64-2a42e7b76985`; receipt acknowledged and logged for review.
 
 ## Contents
 
@@ -34,7 +34,8 @@ All times are UTC. Each row points at the artifact in this pack that records it;
 | 2026-11-24 01:40 | Canonical run: both bundled versions installed from the bundled file, three controls pass, `VULNERABLE` on both | `evidence/package-native-bundled-run.log` |
 | 2026-11-24 01:54 | Disclosure email sent to the maintainer address named in `.github/SECURITY.md`, with `open-multi-agent-cve-v6-submission.zip` attached | [`cna/vendor-notice-20261124T015427Z.eml`](cna/vendor-notice-20261124T015427Z.eml) |
 | 2026-11-24 20:38 | MIT license added; the original pack ends at commit `fd08da4` | `git log` |
-| 2026-11-28 | VulnCheck submission filed from this pack; tracking ID `8f436f9b-0207-4de9-ab64-2a42e7b76985`. No CVE ID assigned | this README |
+| 2026-11-28 11:35 | VulnCheck submission filed from this pack; tracking ID `8f436f9b-0207-4de9-ab64-2a42e7b76985` | [`cna/vulncheck-acknowledgement-20261128.md`](cna/vulncheck-acknowledgement-20261128.md) |
+| 2026-11-28 | VulnCheck acknowledged receipt — "logged for review", investigation pending. No CVE ID assigned | [`cna/vulncheck-acknowledgement-20261128.md`](cna/vulncheck-acknowledgement-20261128.md) |
 
 The vendor notice went to `jack@yuanasi.com` from `teycir@protonmail.com` (message ID `<RbuuOQBjPHODoz38VIVpw85FYg5wBNusKGTA9BuRRVuVKbmyjJXwSyoNnhxBU0gbKdV16zxOeQNNhmE8gjtX0Yd1bjrVcDGEBZu4jOq9GxA=@protonmail.com>`). At the time of sending, that email stated the finding had not been published anywhere else. No reply is recorded in this pack. The email predates the license commit, so the attached `v6` bundle is the pack as of commit `b431183` — it does not contain `LICENSE`, this timeline, or the copy of the email itself.
 
@@ -108,6 +109,7 @@ No numeric CVSS score or vector is asserted in this pack. Severity is stated qua
 - `evidence/package-native-bundled-run.log` — canonical package-native evidence for both tested versions (install provenance, three controls, stdout). `package-native-validation.md` and the per-version `package-native-repro*.log` files are the earlier, narrower runs.
 - `package-tarball/` — exact published `1.25.0` and `1.21.3` tarballs plus npm pack metadata for each.
 - `cna/vendor-notice-20261124T015427Z.eml` — the disclosure email as sent, with headers, body and attachment name; linked from the [timeline](#timeline).
+- `cna/vulncheck-acknowledgement-20261128.md` — the VulnCheck receipt acknowledgement, transcribed from the email (no `.eml` archived).
 - `SHA256SUMS.txt` — integrity hashes for every file in the pack except itself.
 
 ## CVE posture

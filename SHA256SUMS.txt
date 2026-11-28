@@ -1,9 +1,10 @@
 4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97  ./.gitignore
 d95ff7e3d4d1284891aff6c7d2377b2ec8fa057ad23ec3a2231993f9b6d8d618  ./LICENSE
-de0e14aec3d744e9e06f2ec4d7ade7119a658d6e973eced1aaa4db049cda67d4  ./MANIFEST.txt
+a881af2c7d898e41bedc89493f4ad6d369efe7036add9b557ebe359e8319d30d  ./MANIFEST.txt
 4c9afb3ed8f7bded2ae11b7361b405c721e4e6a573be2d82601a516d3b1dab09  ./PACKAGE-TARBALL-INSTRUCTIONS.md
-1b1c0b185961e4819702eccb5cf8b8cc4499236028384d594e21ce84feb4dbf1  ./README.md
+80471c38e07f33a8d26fdd3e8a3e6b09d3c666ba54a0f059e3fcfef95c6e3d9d  ./README.md
 ea6052a46b9d3487e80f3be19f9a9dd9508408246f4610649834bea22e4bc316  ./cna/vendor-notice-20261124T015427Z.eml
+28b1cbdc00cdfcd03c4e5bfda8a8433d199dbaecf5d846206bb92efc1a32d64c  ./cna/vulncheck-acknowledgement-20261128.md
 e09a0d3331090fbca5711fc28bdb957d16e1b92dc5e724ab1fbd11755fce3c13  ./cve-submission/advisory.md
 e3125e47a9356e7219cc49934f6774879166997a1c08a99ae34c05a2dd359555  ./cve-submission/attack-path-simple.md
 30b26eb7308b8eba38bdf49832a614ba4f701268b7366c8912fab5d4a6c02b40  ./cve-submission/pocs/repro.mjs
