@@ -47,7 +47,8 @@ Environment: Linux 6.14.0-37-generic, Node v24.18.0, npm 11.16.0. Not tested: 1.
 ## CVE status
 
 - 2026-11-28 11:35 — submitted; case `8f436f9b-0207-4de9-ab64-2a42e7b76985`; intake acknowledgement only ("logged for review"). No CVE ID reserved.
-- 2026-12-02 — status/deadline email sent to `disclosure@vulncheck.com`: the case has no CVE reservation and no written status; reply requested by **2026-12-04T12:00:00Z** to confirm/decline/redirect. Assignment only — vendor notification and coordination were handled by the reporter. No reply recorded.
+- 2026-12-02 — status/deadline email sent to `disclosure@vulncheck.com`: the case has no CVE reservation and no written status; reply requested by **2026-12-04T12:00:00Z** to confirm/decline/redirect. Assignment only — vendor notification and coordination were handled by the reporter. **Reply received 2026-12-02** — see next entry.
+- 2026-12-02 — **VulnCheck replied 2026-12-02** (Josh Bressers, Vulnerability Analyst): substantial backlog; "We will issue IDs for your submissions when we get to them in our queue"; asked that no deadlines be set. No reservation, no ETA, no decline — the case is claimed, so the MITRE fallback is parked and the 2026-12-04 deadline is moot. The MITRE path is parked for this case; the 2026-12-04 date no longer applies.
 
 ## Reporter
 
