@@ -30,7 +30,8 @@ the research even if the same issue is reported again.
 ## Independent timestamps
 
 - Wayback Machine snapshot 2026-12-02T20:25:20Z: <https://web.archive.org/web/20261202202520/https://github.com/Teycir/open-multi-agent-sandbox-escape>
-- Software Heritage save requested 2026-12-02T20:24:53Z; task pending at time of writing: <https://archive.softwareheritage.org/api/1/origin/save/2718649/>
+- Software Heritage full visit 2026-12-02T21:00:11Z: `swh:1:snp:98e358ad88a4ef10c6ac7fa44bfa7eb565f60c56` — <https://archive.softwareheritage.org/swh:1:snp:98e358ad88a4ef10c6ac7fa44bfa7eb565f60c56>
+- Archived Wayback capture committed under `priority-anchors/` (sha256 pinned in `priority-anchors/VERIFY.md`); its SHA-1 Base32 equals the CDX digest `UIQVPB2554FERAYTI7FSIL5NJUNFGBLX`.
 
 ## Not claimed
 
