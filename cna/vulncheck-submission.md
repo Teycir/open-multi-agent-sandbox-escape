@@ -44,6 +44,11 @@ Environment: Linux 6.14.0-37-generic, Node v24.18.0, npm 11.16.0. Not tested: 1.
 - 2026-11-24 → 2026-11-28 — no reply, acknowledgement, fix or advisory recorded.
 - 2026-11-28 11:35 — submitted to VulnCheck.
 
+## CVE status
+
+- 2026-11-28 11:35 — submitted; case `8f436f9b-0207-4de9-ab64-2a42e7b76985`; intake acknowledgement only ("logged for review"). No CVE ID reserved.
+- 2026-12-02 — status/deadline email sent to `disclosure@vulncheck.com`: the case has no CVE reservation and no written status; reply requested by **2026-12-04T12:00:00Z** to confirm/decline/redirect. Assignment only — vendor notification and coordination were handled by the reporter. No reply recorded.
+
 ## Reporter
 
 Teycir ([github.com/Teycir](https://github.com/Teycir))
